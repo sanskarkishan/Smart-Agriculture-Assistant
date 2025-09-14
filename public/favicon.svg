@@ -1,0 +1,13 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="16" fill="#22c55e"/>
+  
+  <!-- Leaf icon -->
+  <path d="M16 4C12 8 8 12 8 16C8 20 12 24 16 24C20 24 24 20 24 16C24 12 20 8 16 4Z" fill="white" opacity="0.9"/>
+  
+  <!-- Leaf veins -->
+  <path d="M16 8L16 20M12 12L20 12M12 16L20 16M12 20L20 20" stroke="white" stroke-width="1" opacity="0.7"/>
+  
+  <!-- Lightning bolt for AI -->
+  <path d="M20 6L14 14H18L12 22L18 14H14L20 6Z" fill="#fbbf24" opacity="0.8"/>
+</svg>

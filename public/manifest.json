@@ -1,0 +1,19 @@
+{
+  "name": "Smart Agriculture Assistant",
+  "short_name": "AgriAI",
+  "description": "AI-Powered Crop & Fertilizer Recommendations for Optimal Yield",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0fdf4",
+  "theme_color": "#22c55e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["agriculture", "productivity", "utilities"],
+  "lang": "en"
+}
