@@ -1,18 +1,20 @@
 # Smart Agriculture Assistant
 
-A modern React frontend application for crop and fertilizer recommendations using machine learning models.
+A full-stack application for crop and fertilizer recommendations using machine learning, with a React frontend and Flask backend.
 
 ## Features
 
-- **Crop Recommendation**: Get the best crop recommendation based on soil nutrients (N, P, K) and environmental conditions
-- **Fertilizer Recommendation**: Get optimized fertilizer suggestions based on soil type, crop type, and nutrient levels
-- **Modern UI**: Beautiful, responsive interface built with React and Tailwind CSS
-- **Real-time Predictions**: Fast ML model predictions via Flask API backend
+- **Crop Recommendation**: Suggests the best crop based on soil nutrients (N, P, K) and environmental conditions.
+- **Fertilizer Recommendation**: Provides optimized fertilizer suggestions based on soil type, crop type, and nutrient levels.
+- **Modern UI**: Responsive interface built with React and Tailwind CSS.
+- **Real-time Predictions**: Fast ML model predictions via Flask API backend.
+- **Fallback Mode**: Frontend uses mock predictions if backend is unavailable.
+- **Reusable Components**: Modular React components for forms and result display.
 
 ## Project Structure
 
 ```
-crop-fertilizer-frontend/
+crop-fertilizer/
 ├── src/
 │   ├── components/
 │   │   ├── CropRecommendationForm.jsx
@@ -25,163 +27,121 @@ crop-fertilizer-frontend/
 ├── backend/
 │   ├── app.py
 │   └── requirements.txt
+├── Dataset/
+│   ├── Crop_recommendation.csv
+│   └── Fertilizer Prediction.csv
 └── README.md
 ```
 
 ## Prerequisites
 
-- Node.js (v16 or higher)
-- Python (v3.8 or higher)
+- Node.js (v16+)
+- Python (v3.8+)
 - npm or yarn
 
 ## Installation & Setup
 
-### 1. Frontend Setup
+### Frontend
 
 ```bash
-# Navigate to the frontend directory
-cd crop-fertilizer-frontend
-
-# Install dependencies
+cd crop-fertilizer
 npm install
-
-# Start the development server
 npm run dev
 ```
+Frontend runs at [http://localhost:5173](http://localhost:5173)
 
-The frontend will be available at `http://localhost:5173`
-
-### 2. Backend Setup
+### Backend
 
 ```bash
-# Navigate to the backend directory
-cd crop-fertilizer-frontend/backend
-
-# Install Python dependencies
+cd crop-fertilizer/backend
 pip install -r requirements.txt
-
-# Make sure your dataset files are in the correct location
-# Dataset/Crop_recommendation.csv
-# Dataset/Fertilizer Prediction.csv
-
-# Start the Flask API server
 python app.py
 ```
+Backend API runs at [http://localhost:5000](http://localhost:5000)
 
-The backend API will be available at `http://localhost:5000`
+> **Note:** Ensure `Crop_recommendation.csv` and `Fertilizer Prediction.csv` are present in the `Dataset/` folder.
 
 ## Usage
 
 ### Crop Recommendation
 
-1. Switch to the "Crop Recommendation" tab
-2. Fill in the form with:
-   - **Nitrogen (N) Level**: Soil nitrogen content
-   - **Phosphorus (P) Level**: Soil phosphorus content
-   - **Potassium (K) Level**: Soil potassium content
-   - **Temperature**: Environmental temperature in °C
-   - **Humidity**: Environmental humidity percentage
-   - **Soil pH Level**: Soil pH value (0-14)
-   - **Rainfall**: Rainfall amount in mm
-3. Click "Get Crop Recommendation"
-4. View the recommended crop for your conditions
+1. Go to the "Crop Recommendation" tab.
+2. Enter:
+   - Nitrogen (N), Phosphorus (P), Potassium (K)
+   - Temperature (°C), Humidity (%)
+   - Soil pH (0-14), Rainfall (mm)
+3. Click "Get Crop Recommendation".
+4. View the recommended crop.
 
 ### Fertilizer Recommendation
 
-1. Switch to the "Fertilizer Recommendation" tab
-2. Fill in the form with:
-   - **Temperature**: Environmental temperature in °C
-   - **Humidity**: Humidity level (0-1)
-   - **Moisture**: Soil moisture level (0-1)
-   - **Soil Type**: Select from Sandy, Loamy, Black, Red, Clayey
-   - **Crop Type**: Select from various crop options
-   - **Nitrogen Level**: Current nitrogen content
-   - **Potassium Level**: Current potassium content
-   - **Phosphorous Level**: Current phosphorous content
-3. Click "Get Fertilizer Recommendation"
-4. View the recommended fertilizer for your conditions
+1. Go to the "Fertilizer Recommendation" tab.
+2. Enter:
+   - Temperature (°C), Humidity (0-1), Moisture (0-1)
+   - Soil Type (Sandy, Loamy, Black, Red, Clayey)
+   - Crop Type, Nitrogen, Potassium, Phosphorous
+3. Click "Get Fertilizer Recommendation".
+4. View the recommended fertilizer.
 
 ## Example Data
 
-### Crop Recommendation Example
+**Crop Recommendation**
 - N: 45, P: 55, K: 55
 - Temperature: 36°C, Humidity: 60%
 - pH: 8.2, Rainfall: 187mm
-- **Result**: `['pigeonpeas'] is a best crop to grow in the farm`
+- Result: `['pigeonpeas'] is a best crop to grow in the farm`
 
-### Fertilizer Recommendation Example
+**Fertilizer Recommendation**
 - Temperature: 26°C, Humidity: 0.5, Moisture: 0.6
 - Soil Type: Black (2), Crop Type: Tobacco (3)
 - Nitrogen: 10, Potassium: 15, Phosphorous: 6
-- **Result**: `['DAP'] is a best fertilizer for the given conditions`
+- Result: `['DAP'] is a best fertilizer for the given conditions`
 
 ## API Endpoints
 
-- `GET /api/health` - Health check
-- `POST /api/predict-crop` - Get crop recommendation
-- `POST /api/predict-fertilizer` - Get fertilizer recommendation
+- `GET /api/health` — Health check
+- `POST /api/predict-crop` — Crop recommendation
+- `POST /api/predict-fertilizer` — Fertilizer recommendation
 
-## Technologies Used
+## Technologies
 
-### Frontend
-- React 18
-- Vite
-- Tailwind CSS
-- Lucide React (Icons)
-- Axios (HTTP client)
-
-### Backend
-- Flask
-- scikit-learn
-- pandas
-- numpy
-- Flask-CORS
+**Frontend:** React 18, Vite, Tailwind CSS, Lucide React, Axios  
+**Backend:** Flask, scikit-learn, pandas, numpy, Flask-CORS
 
 ## Development
 
-### Running in Development Mode
+### Run in Development
 
-1. Start the backend API:
+1. Start backend:
    ```bash
    cd backend
    python app.py
    ```
-
-2. Start the frontend development server:
+2. Start frontend:
    ```bash
    npm run dev
    ```
 
-### Building for Production
+### Build for Production
 
 ```bash
-# Build the frontend
 npm run build
-
-# Preview the production build
 npm run preview
 ```
 
 ## Troubleshooting
 
-### Common Issues
-
-1. **API Connection Error**: Make sure the Flask backend is running on port 5000
-2. **Dataset Not Found**: Ensure the CSV files are in the correct `Dataset/` directory
-3. **CORS Issues**: The Flask app includes CORS headers, but ensure both servers are running
-
-### Fallback Mode
-
-If the backend API is not available, the frontend will automatically fall back to mock predictions based on simple rules.
+- **API Connection Error:** Ensure Flask backend runs on port 5000.
+- **Dataset Not Found:** Place CSV files in `Dataset/`.
+- **CORS Issues:** Flask app includes CORS headers; run both servers.
 
 ## Contributing
 
-1. Fork the repository
+1. Fork the repo
 2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+3. Make changes & test
+4. Submit a pull request
 
 ## License
 
-This project is open source and available under the MIT License.
+MIT License
